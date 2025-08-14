@@ -1,0 +1,11 @@
+[package]
+name = "common-context-menu-reg"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "context_reg"
+
+[dependencies]
+commander = "0.1.5"
+winreg = "0.55.0"
