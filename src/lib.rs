@@ -16,7 +16,7 @@ pub fn reg_dir_command(reg_key: &str, cmd_path: &str, context_text: &str) {
     let _ = dir_key.set_value("", &context_text);
     let _ = dir_key.set_value("Icon", &format!("\"{}\"", cmd_path));
     let (dir_sub_key, _disp) = dir_key.create_subkey("Command").unwrap();
-    let _ = dir_sub_key.set_value("", &format!("\"{}\" \"%1\"", context_text));
+    let _ = dir_sub_key.set_value("", &format!("\"{}\" \"%1\"", cmd_path));
 }
 
 pub fn reg_bg_command(reg_key: &str, cmd_path: &str, context_text: &str) { 
@@ -25,5 +25,5 @@ pub fn reg_bg_command(reg_key: &str, cmd_path: &str, context_text: &str) {
     let _ = bg_key.set_value("", &context_text);
     let _ = bg_key.set_value("Icon", &format!("\"{}\"", cmd_path));
     let (bg_sub_key, _disp) = bg_key.create_subkey("Command").unwrap();
-    let _ = bg_sub_key.set_value("", &format!("\"{}\" \"%V\"", context_text));
+    let _ = bg_sub_key.set_value("", &format!("\"{}\" \"%V\"", cmd_path));
 }
